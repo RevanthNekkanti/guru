@@ -287,7 +287,8 @@ export default function Chat() {
       setWaiting(false);
       setStreaming(false);
       if (!handsFree) inputRef.current?.focus();
-      if (ok && finalReply && (speakOn || handsFree)) void speakMessage(finalReply, replyIdx, !handsFree);
+      // Don't read error messages aloud ("⚠️ Sorry, Guru is having trouble...").
+      if (ok && finalReply && !finalReply.includes("⚠️") && (speakOn || handsFree)) void speakMessage(finalReply, replyIdx, !handsFree);
       else if (handsFree) {
         setHandsFree(false); // something went wrong: don't keep looping
         if (!ok) setVoiceError("The voice conversation paused because of an error. Tap the mic to try again.");
